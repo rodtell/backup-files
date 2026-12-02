@@ -34,6 +34,7 @@ set noshowmode
 
 # PACKADD
 packadd! comment
+packadd! matchit
 
 # AUTOCLOSE BRACKETS, QUOTES, PARENTESIS, ETC.
 inoremap " ""<left>
