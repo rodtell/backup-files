@@ -97,7 +97,9 @@
     "formatter": {
       "enabled": true,
       "indentScriptAndStyle": false,
-      "selfCloseVoidElements": "always"
+      "selfCloseVoidElements": "always",
+      "lineWidth": 100,
+      "whitespaceSensitivity": "ignore"
     },
     "linter": {
       "enabled": true
