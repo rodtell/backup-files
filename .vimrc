@@ -239,18 +239,11 @@ var lspServers = [
     rootSearch: ['jsconfig.json', 'tsconfig.json', 'package.json']
   },
   {
-    name: 'oxlint',
-    filetype: ['javascript', 'javascriptreact', 'typescript', 'typescriptreact'],
-    path: 'oxlint',
-    args: ['--lsp'],
-    rootSearch: ['.oxlintrc.json']
-  },
-  {
-    name: 'oxfmt',
-    filetype: ['javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'html', 'css', 'scss', 'less', 'json', 'jsonc'],
-    path: 'oxfmt',
-    args: ['--lsp'],
-    rootSearch: ['.oxfmtrc.json']
+    name: 'biome',
+    filetype: ['javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'html', 'css', 'scss', 'json', 'jsonc'],
+    path: 'biome',
+    args: ['lsp-proxy'],
+    rootSearch: ['biome.json']
   },
   {
     name: 'html_ls',
