@@ -16,7 +16,6 @@ set undolevels=2000
 set undoreload=20000
 set updatetime=300
 set termguicolors
-set clipboard=unnamedplus
 set autoread
 set autowriteall
 set laststatus=2
