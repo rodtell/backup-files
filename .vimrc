@@ -29,7 +29,7 @@ set swapfile
 set directory=$HOME/.vim/swap//
 set undofile
 set undodir=$HOME/.vim/undo//
-set noshowmode 
+set noshowmode
 set cursorline
 
 # PACKADD
@@ -96,9 +96,6 @@ highlight LspDiagVirtualTextError ctermbg=NONE guibg=NONE ctermfg=RED guifg=RED
 highlight LspDiagVirtualTextHint ctermbg=NONE guibg=NONE ctermfg=CYAN guifg=CYAN
 highlight LspDiagVirtualTextInfo ctermbg=NONE guibg=NONE ctermfg=MAGENTA guifg=MAGENTA
 highlight LspDiagVirtualTextWarning ctermbg=NONE guibg=NONE ctermfg=YELLOW guifg=YELLOW
-
-# SNIPPET CONFIGURATION
-g:vsnip_integ_create_autocmd = false
 
 # FUZZBOX KEYMAP
 nnoremap <silent> <leader>fb :FuzzyBuffers<CR>
@@ -193,26 +190,11 @@ var lspOpts = {
 
 var lspServers = [
   {
-    name: 'clangd',
-    filetype: ['c', 'cpp'],
-    path: 'clangd',
-    rootSearch: ['compile_flags.txt']
-  },
-  {
-    name: 'rust_ls',
-    filetype: ['rust'],
-    path: 'rust-analyzer',
-    rootSearch: ['Cargo.toml', 'rust-analyzer.toml'],
-    initializationOptions: {
-      inlayHints: {
-        typeHints: {
-          enable: true
-        },
-        parameterHints: {
-          enable: true
-        }
-      }
-    }
+    name: 'gopls',
+    filetype: ['go'],
+    path: 'gopls',
+    args: ['serve'],
+    syncInit: true
   },
   {
     name: 'python_ls',
