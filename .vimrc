@@ -97,6 +97,9 @@ highlight LspDiagVirtualTextHint ctermbg=NONE guibg=NONE ctermfg=CYAN guifg=CYAN
 highlight LspDiagVirtualTextInfo ctermbg=NONE guibg=NONE ctermfg=MAGENTA guifg=MAGENTA
 highlight LspDiagVirtualTextWarning ctermbg=NONE guibg=NONE ctermfg=YELLOW guifg=YELLOW
 
+highlight LspInlayHintsParam ctermbg=NONE guibg=NONE ctermfg=GREY guifg=GREY
+highlight LspInlayHintsType ctermbg=NONE guibg=NONE ctermfg=GREY guifg=GREY
+
 # FUZZBOX KEYMAP
 nnoremap <silent> <leader>fb :FuzzyBuffers<CR>
 nnoremap <silent> <leader>ff :FuzzyFiles<CR>
@@ -194,7 +197,15 @@ var lspServers = [
     filetype: ['go'],
     path: 'gopls',
     args: ['serve'],
-    syncInit: true
+    syncInit: true,
+    initializationOptions: {
+      hints: {
+        assignVariableTypes: true,
+        constantValues: true,
+        functionTypeParameters: true,
+        parameterNames: true,
+      },
+    },
   },
   {
     name: 'python_ls',
@@ -226,7 +237,19 @@ var lspServers = [
     filetype: ['javascript', 'javascriptreact', 'typescript', 'typescriptreact'],
     path: 'typescript-language-server',
     args: ['--stdio'],
-    rootSearch: ['jsconfig.json', 'tsconfig.json', 'package.json']
+    rootSearch: ['jsconfig.json', 'tsconfig.json', 'package.json'],
+    initializationOptions: {
+      preferences: {
+        includeInlayParameterNameHints: 'literals', 
+        includeInlayParameterNameHintsWhenArgumentMatchesName: false,
+        includeInlayFunctionParameterTypeHints: false,
+        includeInlayVariableTypeHints: false,
+        includeInlayVariableTypeHintsWhenTypeMatchesName: false,
+        includeInlayPropertyDeclarationTypeHints: false,
+        includeInlayFunctionLikeReturnTypeHints: true,
+        includeInlayEnumMemberValueHints: true,
+      },
+    },
   },
   {
     name: 'biome',
