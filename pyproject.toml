@@ -1,23 +1,43 @@
 [project]
 name = "my-python-project"
 version = "0.1.0"
-requires-python = ">=3.11"
+requires-python = ">=3.15"
 dependencies = []
 
-[tool.basedpyright]
-typeCheckingMode = "standard"
-reportUnusedImport = "none"
-reportUnusedVariable = "none"
-reportUnusedFunction = "none"
-reportDuplicateImport = "none"
-reportPrivateImportUsage = "none"
+[tool.ty.environment]
+python-version = "3.15"
+
+[tool.ty.rules]
+unused-ignore-comment = "ignore"
 
 [tool.ruff]
 line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
-ignore = ["F821", "F822", "E501", "COM812", "ISC001"]
+ignore = [
+  "E501",
+  "COM812",
+  "ISC001",
+  "F821",
+  "F822",
+  "F823",
+  "F404",
+  "F405",
+  "F406",
+  "F407",
+  "F621",
+  "F622",
+  "F701",
+  "F702",
+  "F704",
+  "F706",
+  "F707",
+  "F722",
+  "F901",
+  "B016",
+  "B030",
+]
 
 [tool.ruff.format]
 preview = true

@@ -62,7 +62,6 @@ const MODES: dict<string> = {
   '!': 'SHELL',
   t: 'TERMINAL',
 }
-
 def g:CompactStatus(): string
   const m = mode(1)
   const label = m =~# '^no' ? 'OP-PENDING'
@@ -208,29 +207,23 @@ var lspServers = [
     },
   },
   {
-    name: 'python_ls',
-    filetype: ['python'],
-    path: 'basedpyright-langserver',
-    args: ['--stdio'],
-    rootSearch: ['pyproject.toml'],
-    initializationOptions: {
-      settings: {
-        basedpyright: {
-          analysis: {
-            autoSearchPaths: true,
-            diagnosticMode: 'openFilesOnly'
-          },
-          disableTaggedHint: true
-        }
-      }
-    }
+   name: 'ty',
+   filetype: ['python'],
+   path: 'ty',
+   args: ['server'],
+   rootSearch: ['pyproject.toml']
   },
   {
     name: 'ruff',
     filetype: ['python'],
     path: 'ruff',
     args: ['server'],
-    rootSearch: ['pyproject.toml']
+    rootSearch: ['pyproject.toml'],
+    initializationOptions: {
+      settings: {
+        showSyntaxErrors: false,
+      },
+    },
   },
   {
     name: 'ts_ls',
