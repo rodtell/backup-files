@@ -34,5 +34,3 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 
 export GOPATH="$HOME/.go"
 export PATH="$PATH:$GOPATH/bin"
-
-alias vimup='for d in ~/.vim/pack/*/start/*/.git; do p="${d%/.git}"; echo "==> ${p##*/}"; git -C "$p" pull --ff-only; done'
